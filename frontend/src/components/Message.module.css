@@ -1,0 +1,175 @@
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  animation: fadeIn 0.22s ease;
+  max-width: 860px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.userRow  { flex-direction: row-reverse; align-self: flex-end; }
+.agentRow { align-self: flex-start; }
+
+/* Avatar */
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.agentAvatar { background: var(--bg-3); border: 1px solid var(--border); }
+.userAvatar  { background: var(--user-bubble); }
+
+/* Bubble */
+.bubble {
+  padding: 11px 15px;
+  border-radius: var(--radius);
+  line-height: 1.65;
+  font-size: 0.91rem;
+  max-width: 680px;
+  word-break: break-word;
+  position: relative;
+}
+
+.agentBubble {
+  background: var(--agent-bubble);
+  border: 1px solid var(--border);
+  border-top-left-radius: 4px;
+}
+
+.userBubble {
+  background: var(--user-bubble);
+  color: #fff;
+  border-top-right-radius: 4px;
+}
+
+.userText { white-space: pre-wrap; }
+
+/* Markdown */
+.markdown p         { margin-bottom: 8px; }
+.markdown p:last-child { margin-bottom: 0; }
+.markdown ul,
+.markdown ol        { padding-left: 20px; margin-bottom: 8px; }
+.markdown li        { margin-bottom: 3px; }
+.markdown h1,
+.markdown h2,
+.markdown h3        { margin: 10px 0 5px; font-size: 1rem; }
+.markdown strong    { color: var(--accent-light); }
+.markdown a         { color: var(--accent-light); }
+.markdown blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  color: var(--text-muted);
+  margin: 8px 0;
+}
+.markdown table     { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 0.85rem; }
+.markdown th,
+.markdown td        { border: 1px solid var(--border); padding: 6px 10px; }
+.markdown th        { background: var(--bg-3); }
+
+.inlineCode {
+  background: #0d1117;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.84em;
+  font-family: 'Fira Code', 'Cascadia Code', monospace;
+}
+
+/* Streaming cursor */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--accent-light);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.9s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Steps container */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Tool usage pill */
+.toolsRow {
+  margin-top: 10px;
+}
+
+.toolsPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.toolsPill:hover {
+  border-color: var(--accent);
+  color: var(--accent-light);
+  background: #1a1d2a;
+}
+
+/* Error */
+.error {
+  background: #2d1515;
+  border: 1px solid var(--error);
+  color: #ff8a8a;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+/* Timestamp */
+.time {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  text-align: right;
+}
+
+/* Copy code button */
+.copyBtn {
+  position: absolute;
+  top: 16px;
+  right: 12px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 10;
+}
+
+.copyBtn:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
