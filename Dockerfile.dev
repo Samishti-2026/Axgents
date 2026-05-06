@@ -1,0 +1,41 @@
+# Development Dockerfile with hot-reload support
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Node.js for frontend development
+RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+    && apt-get install -y nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy Python requirements
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy backend source
+COPY agent.py .
+COPY server.py .
+COPY main.py .
+COPY tools/ ./tools/
+
+# Copy frontend
+COPY frontend/ ./frontend/
+
+# Install frontend dependencies
+WORKDIR /app/frontend
+RUN npm install
+
+WORKDIR /app
+
+# Expose ports (backend and frontend dev server)
+EXPOSE 8001 5173
+
+# Development command (you can override this)
+CMD ["python", "server.py"]

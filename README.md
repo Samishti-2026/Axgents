@@ -104,5 +104,31 @@ ALL_TOOLS = [calculator, web_search, get_current_datetime, my_tool]
 
 | Variable | Default | Description |
 |---|---|---|
-| `OPENAI_API_KEY` | required | Your OpenAI API key |
-| `OPENAI_MODEL` | `gpt-4o-mini` | Model to use (e.g. `gpt-4o`) |
+| `GROQ_API_KEY` | required | Your Groq API key |
+| `GROQ_MODEL` | `llama-3.1-8b-instant` | Model to use |
+
+## 🐳 Docker Deployment
+
+Run with Docker in one command:
+
+```bash
+docker-compose up -d
+```
+
+See [DOCKER.md](DOCKER.md) for detailed Docker documentation.
+
+## 🚀 CI/CD & Deployment
+
+- **GitHub Actions**: Automated testing and deployment
+- **Docker**: Production-ready containerization
+- **Multi-platform**: Deploy to AWS, GCP, Azure, and more
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for complete deployment guide.
+
+## 📚 Documentation
+
+- [README.md](README.md) - Quick start guide (this file)
+- [DOCUMENTATION.md](DOCUMENTATION.md) - Comprehensive project documentation
+- [DOCKER.md](DOCKER.md) - Docker deployment guide
+- [GITHUB_ACTIONS.md](GITHUB_ACTIONS.md) - CI/CD pipeline documentation
+- [DEPLOYMENT.md](DEPLOYMENT.md) - Multi-platform deployment guide
