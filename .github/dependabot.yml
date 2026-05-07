@@ -1,0 +1,248 @@
+version: 2
+
+# ═══════════════════════════════════════════════════════════════════════════
+# DEPENDABOT CONFIGURATION FOR AI AGENT PROJECT
+# ═══════════════════════════════════════════════════════════════════════════
+#
+# This configuration manages automated dependency updates for:
+# - Python backend (LangChain, FastAPI, Groq)
+# - React frontend (Vite, React 18)
+# - Docker images
+# - GitHub Actions
+#
+# Strategy:
+# - Weekly updates on Monday mornings (staggered times)
+# - Grouped updates for related dependencies
+# - Auto-merge safe updates (patches, dev tools, GitHub Actions)
+# - Manual review for major updates and AI SDKs
+#
+# Documentation: https://docs.github.com/en/code-security/dependabot
+# ═══════════════════════════════════════════════════════════════════════════
+
+updates:
+
+  # ═══════════════════════════════════════════════════════════
+  # 1. PYTHON BACKEND (AI Agent Core)
+  # ═══════════════════════════════════════════════════════════
+  - package-ecosystem: "pip"
+    directory: "/"  # requirements.txt at root
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/New_York"
+    
+    open-pull-requests-limit: 10
+    
+    labels:
+      - "dependencies"
+      - "python"
+      - "backend"
+    
+    commit-message:
+      prefix: "chore"
+      prefix-development: "build"
+      include: "scope"
+    
+    # ─────────────────────────────────────────────────────────
+    # Grouped Updates
+    # ─────────────────────────────────────────────────────────
+    groups:
+      # AI/LLM SDKs - Review together for compatibility
+      ai-frameworks:
+        patterns:
+          - "langchain"
+          - "langchain-*"
+          - "langchain-groq"
+          - "langchain-community"
+          - "openai"
+          - "anthropic"
+          - "groq"
+        update-types: ["minor", "patch"]
+      
+      # Web framework stack
+      web-framework:
+        patterns:
+          - "fastapi"
+          - "uvicorn"
+          - "starlette"
+          - "pydantic*"
+          - "httpx"
+        update-types: ["minor", "patch"]
+      
+      # Search and utility tools
+      tools:
+        patterns:
+          - "duckduckgo-search"
+          - "ddgs"
+          - "python-dotenv"
+        update-types: ["minor", "patch"]
+      
+      # Dev/test tools (safe to auto-update)
+      dev-tools:
+        patterns:
+          - "pytest*"
+          - "ruff"
+          - "black"
+          - "mypy"
+          - "pre-commit"
+        update-types: ["minor", "patch"]
+    
+    # ─────────────────────────────────────────────────────────
+    # Ignore Rules (Prevent Breaking Changes)
+    # ─────────────────────────────────────────────────────────
+    ignore:
+      # LangChain 0.x → 1.x is a major rewrite
+      - dependency-name: "langchain"
+        update-types: ["version-update:semver-major"]
+      
+      - dependency-name: "langchain-core"
+        update-types: ["version-update:semver-major"]
+      
+      - dependency-name: "langchain-community"
+        update-types: ["version-update:semver-major"]
+      
+      # Pydantic v1 → v2 breaks FastAPI compatibility
+      - dependency-name: "pydantic"
+        update-types: ["version-update:semver-major"]
+      
+      # FastAPI major versions may have breaking changes
+      - dependency-name: "fastapi"
+        update-types: ["version-update:semver-major"]
+    
+    # Only update direct dependencies
+    allow:
+      - dependency-type: "direct"
+
+  # ═══════════════════════════════════════════════════════════
+  # 2. REACT FRONTEND
+  # ═══════════════════════════════════════════════════════════
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:30"  # 30min offset to avoid PR flood
+      timezone: "America/New_York"
+    
+    open-pull-requests-limit: 10
+    
+    labels:
+      - "dependencies"
+      - "frontend"
+      - "npm"
+    
+    commit-message:
+      prefix: "chore"
+      prefix-development: "build"
+      include: "scope"
+    
+    # ─────────────────────────────────────────────────────────
+    # Grouped Updates
+    # ─────────────────────────────────────────────────────────
+    groups:
+      # React core ecosystem
+      react-core:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react*"
+        update-types: ["minor", "patch"]
+      
+      # Build tooling
+      build-tools:
+        patterns:
+          - "vite*"
+          - "@vitejs/*"
+          - "typescript"
+          - "eslint*"
+          - "prettier*"
+        update-types: ["minor", "patch"]
+      
+      # UI and markdown libraries
+      ui-libs:
+        patterns:
+          - "lucide-react"
+          - "react-markdown"
+          - "remark-gfm"
+          - "react-syntax-highlighter"
+        update-types: ["minor", "patch"]
+      
+      # Type definitions
+      types:
+        patterns:
+          - "@types/*"
+        update-types: ["minor", "patch"]
+    
+    # ─────────────────────────────────────────────────────────
+    # Ignore Rules
+    # ─────────────────────────────────────────────────────────
+    ignore:
+      # React 18 → 19 requires migration
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      
+      # Vite 5 → 6 may break plugins
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+    
+    # Only update direct dependencies
+    allow:
+      - dependency-type: "direct"
+
+  # ═══════════════════════════════════════════════════════════
+  # 3. DOCKER BASE IMAGES
+  # ═══════════════════════════════════════════════════════════
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "America/New_York"
+    
+    labels:
+      - "dependencies"
+      - "docker"
+      - "infrastructure"
+    
+    commit-message:
+      prefix: "build"
+    
+    ignore:
+      # Don't auto-upgrade Python major versions
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major"]
+      
+      # Don't auto-upgrade Node major versions
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
+
+  # ═══════════════════════════════════════════════════════════
+  # 4. GITHUB ACTIONS
+  # ═══════════════════════════════════════════════════════════
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:30"
+      timezone: "America/New_York"
+    
+    labels:
+      - "github-actions"
+      - "ci"
+      - "automerge"  # Safe to auto-merge
+    
+    commit-message:
+      prefix: "ci"
+    
+    # Group all GitHub Actions updates together
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types: ["minor", "patch"]

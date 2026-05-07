@@ -1,0 +1,61 @@
+name: Auto-merge Dependabot
+on: pull_request
+
+permissions:
+  contents: write       # required — merge commit
+  pull-requests: write  # required — approve + merge
+
+jobs:
+  auto-merge:
+    runs-on: ubuntu-latest
+    if: github.actor == 'dependabot[bot]'
+    steps:
+      - name: Fetch Dependabot metadata
+        id: meta
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: "${{ secrets.GITHUB_TOKEN }}"
+
+      # Auto-merge: ALL patch updates after CI passes
+      - name: Merge patch updates
+        if: steps.meta.outputs.update-type == 'version-update:semver-patch'
+        run: |
+          gh pr review --approve "$PR_URL"
+          gh pr merge --auto --squash "$PR_URL"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+
+      # Auto-merge: minor updates only for safe tooling
+      # (eslint, prettier, pytest, ruff — no runtime impact)
+      - name: Merge minor dev-tool updates
+        if: |
+          steps.meta.outputs.update-type == 'version-update:semver-minor' && (
+            contains(steps.meta.outputs.dependency-names, 'eslint') ||
+            contains(steps.meta.outputs.dependency-names, 'prettier') ||
+            contains(steps.meta.outputs.dependency-names, 'ruff') ||
+            contains(steps.meta.outputs.dependency-names, 'pytest') ||
+            contains(steps.meta.outputs.dependency-names, 'black') ||
+            contains(steps.meta.outputs.dependency-names, 'mypy')
+          )
+        run: |
+          gh pr review --approve "$PR_URL"
+          gh pr merge --auto --squash "$PR_URL"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+
+      # DO NOT auto-merge AI SDK minors — openai / anthropic / langchain
+      # These change model params, response shapes, and tool formats.
+      # Always read changelog before merging.
+
+      # Label major updates so they don't get missed
+      - name: Flag major updates
+        if: steps.meta.outputs.update-type == 'version-update:semver-major'
+        run: |
+          gh pr edit "$PR_URL" \
+            --add-label "major-update,needs-review" \
+            --body "⚠️ **Major version bump** — requires manual review before merge."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}

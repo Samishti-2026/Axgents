@@ -1,0 +1,119 @@
+# CODEOWNERS
+# 
+# This file defines who is responsible for reviewing changes to specific files.
+# GitHub will automatically request reviews from these users/teams when PRs are opened.
+#
+# Syntax: path/to/file @username @org/team-name
+#
+# More info: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# ═══════════════════════════════════════════════════════════
+# GLOBAL OWNERS (fallback for all files)
+# ═══════════════════════════════════════════════════════════
+* @your-org/engineering-team
+
+# ═══════════════════════════════════════════════════════════
+# BACKEND (Python AI Agent)
+# ═══════════════════════════════════════════════════════════
+agent.py @your-org/backend-team @your-org/ai-team
+server.py @your-org/backend-team
+main.py @your-org/backend-team
+
+# Python dependencies
+requirements.txt @your-org/backend-team @your-org/security-team
+requirements-dev.txt @your-org/backend-team
+pyproject.toml @your-org/backend-team
+poetry.lock @your-org/backend-team
+
+# Tools
+/tools/ @your-org/backend-team @your-org/ai-team
+
+# ═══════════════════════════════════════════════════════════
+# FRONTEND (React)
+# ═══════════════════════════════════════════════════════════
+/frontend/ @your-org/frontend-team
+
+# JavaScript dependencies
+frontend/package.json @your-org/frontend-team @your-org/security-team
+frontend/package-lock.json @your-org/frontend-team
+
+# React components
+frontend/src/components/ @your-org/frontend-team
+frontend/src/App.jsx @your-org/frontend-team
+
+# ═══════════════════════════════════════════════════════════
+# INFRASTRUCTURE & DEVOPS
+# ═══════════════════════════════════════════════════════════
+Dockerfile @your-org/devops-team @your-org/security-team
+Dockerfile.dev @your-org/devops-team
+docker-compose.yml @your-org/devops-team
+docker-compose.dev.yml @your-org/devops-team
+.dockerignore @your-org/devops-team
+
+# ═══════════════════════════════════════════════════════════
+# CI/CD & GITHUB ACTIONS
+# ═══════════════════════════════════════════════════════════
+/.github/workflows/ @your-org/devops-team @your-org/security-team
+.github/workflows/ci.yml @your-org/devops-team
+.github/workflows/ci-cd.yml @your-org/devops-team
+.github/workflows/auto-merge.yml @your-org/devops-team @your-org/security-team
+.github/workflows/dependency-review.yml @your-org/security-team
+.github/workflows/security-enhanced.yml @your-org/security-team
+
+# ═══════════════════════════════════════════════════════════
+# SECURITY & COMPLIANCE
+# ═══════════════════════════════════════════════════════════
+.github/dependabot.yml @your-org/security-team @your-org/devops-team
+SECURITY.md @your-org/security-team
+.github/CODEOWNERS @your-org/security-team @your-org/engineering-leads
+
+# ═══════════════════════════════════════════════════════════
+# DOCUMENTATION
+# ═══════════════════════════════════════════════════════════
+README.md @your-org/engineering-leads @your-org/documentation-team
+DOCUMENTATION.md @your-org/documentation-team
+DEPLOYMENT.md @your-org/devops-team @your-org/documentation-team
+DOCKER.md @your-org/devops-team @your-org/documentation-team
+GITHUB_ACTIONS.md @your-org/devops-team @your-org/documentation-team
+DEPENDABOT_MASTERCLASS.md @your-org/security-team @your-org/documentation-team
+
+# ═══════════════════════════════════════════════════════════
+# CONFIGURATION FILES
+# ═══════════════════════════════════════════════════════════
+.env.example @your-org/devops-team
+.gitignore @your-org/devops-team
+audit-ci.json @your-org/security-team
+
+# ═══════════════════════════════════════════════════════════
+# NOTES FOR TEAM LEADS
+# ═══════════════════════════════════════════════════════════
+#
+# How to use this file:
+#
+# 1. Replace @your-org/team-name with your actual GitHub org and team names
+#    Example: @acme-corp/backend-team
+#
+# 2. You can also use individual usernames:
+#    Example: requirements.txt @john-doe @jane-smith
+#
+# 3. Multiple owners can be specified:
+#    Example: agent.py @backend-team @ai-team @security-team
+#
+# 4. More specific paths override general paths:
+#    Example: 
+#      /frontend/ @frontend-team
+#      /frontend/src/components/Auth.jsx @frontend-team @security-team
+#
+# 5. Use wildcards for file types:
+#    Example: *.py @backend-team
+#
+# 6. CODEOWNERS must be in one of these locations:
+#    - .github/CODEOWNERS (recommended)
+#    - CODEOWNERS (root)
+#    - docs/CODEOWNERS
+#
+# 7. Enable "Require review from Code Owners" in branch protection rules:
+#    Settings → Branches → Branch protection rules → 
+#    ✅ Require a pull request before merging →
+#    ✅ Require review from Code Owners
+#
