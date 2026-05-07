@@ -14,7 +14,7 @@ mypy==1.11.2  # Static type checker
 
 # Security
 pip-audit==2.7.3  # Vulnerability scanner
-safety==3.2.7  # Dependency security checker
+safety==3.7.0  # Dependency security checker
 
 # Pre-commit hooks
 pre-commit==3.8.0
