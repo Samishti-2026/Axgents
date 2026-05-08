@@ -72,9 +72,9 @@ jobs:
       - name: Run pip-audit
         run: |
           pip-audit -r requirements.txt \
+            --desc \
             --format json \
-            --output pip-audit-report.json \
-            --fail-on-critical
+            --output pip-audit-report.json
         continue-on-error: true
       
       - name: Install Safety
@@ -83,9 +83,8 @@ jobs:
       - name: Run Safety check
         run: |
           safety check -r requirements.txt \
-            --json \
-            --output safety-report.json \
-            --continue-on-error
+            --output text \
+            --continue-on-error > safety-report.txt || true
         continue-on-error: true
       
       - name: Upload security reports
@@ -95,7 +94,7 @@ jobs:
           name: python-security-reports
           path: |
             pip-audit-report.json
-            safety-report.json
+            safety-report.txt
 
   # ═══════════════════════════════════════════════════════════
   # JAVASCRIPT: npm audit + audit-ci
