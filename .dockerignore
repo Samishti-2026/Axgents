@@ -33,11 +33,11 @@ ENV/
 *.md
 !README.md
 
-# Frontend source (we only need the built dist)
+# Frontend build artifacts (but keep source for Docker build)
 frontend/node_modules/
-frontend/src/
 frontend/.cache/
-frontend/package-lock.json
+# Note: frontend/src/ is needed for Docker build
+# Note: package-lock.json is needed for npm ci
 
 # Testing
 .pytest_cache/

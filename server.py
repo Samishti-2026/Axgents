@@ -124,19 +124,22 @@ async def clear(req: ClearRequest):
     return {"status": "memory cleared"}
 
 
-# ── Serve plain HTML frontend (fallback, only if directory exists) ────────────
+# ── Serve built React frontend ────────────────────────────────────────────────
 
 import pathlib
-if pathlib.Path("frontend").is_dir():
-    app.mount("/static", StaticFiles(directory="frontend"), name="static")
-
+frontend_dist = pathlib.Path("frontend/dist")
+if frontend_dist.is_dir():
+    # Serve static assets (JS, CSS, images) - must be mounted BEFORE catch-all routes
+    app.mount("/assets", StaticFiles(directory="frontend/dist/assets"), name="assets")
+    
+    # Serve index.html for root
     @app.get("/")
     async def serve_frontend():
-        return FileResponse("frontend/index.html")
+        return FileResponse("frontend/dist/index.html")
 else:
     @app.get("/")
     async def serve_frontend():
-        return {"message": "Use the React frontend at http://localhost:5173"}
+        return {"message": "Frontend not built. Run: cd frontend && npm run build"}
 
 
 # ── Dev runner ─────────────────────────────────────────────────────────────────

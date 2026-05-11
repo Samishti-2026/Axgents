@@ -3,18 +3,21 @@
 # Stage 1: Build frontend
 FROM node:18-alpine AS frontend-builder
 
-WORKDIR /app/frontend
+WORKDIR /app
 
 # Copy frontend package files
-COPY frontend/package*.json ./
+COPY frontend/package*.json ./frontend/
 
-# Install dependencies
-RUN npm ci --only=production
+# Install ALL dependencies (including devDependencies needed for build)
+WORKDIR /app/frontend
+RUN npm install
 
-# Copy frontend source
-COPY frontend/ ./
+# Copy frontend source (from host frontend/ to container /app/frontend/)
+WORKDIR /app
+COPY frontend/ ./frontend/
 
 # Build frontend
+WORKDIR /app/frontend
 RUN npm run build
 
 # Stage 2: Python backend

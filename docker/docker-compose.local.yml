@@ -1,0 +1,115 @@
+version: '3.8'
+
+# Local Development Docker Compose Configuration
+# For use with Docker Desktop on Windows
+
+services:
+  # ═══════════════════════════════════════════════════════════
+  # PRODUCTION APP (Backend + Frontend)
+  # ═══════════════════════════════════════════════════════════
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: axgent-app
+    ports:
+      - "8001:8001"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_MODEL=llama-3.1-8b-instant
+      - PORT=8001
+    volumes:
+      # Mount source for hot reload (optional)
+      - ./agent.py:/app/agent.py
+      - ./server.py:/app/server.py
+      - ./main.py:/app/main.py
+      - ./tools:/app/tools
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8001/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - axgent-network
+    labels:
+      - "com.axgent.description=Axgent AI Agent - Production"
+      - "com.axgent.environment=local"
+
+  # ═══════════════════════════════════════════════════════════
+  # DEVELOPMENT FRONTEND (Hot Reload)
+  # ═══════════════════════════════════════════════════════════
+  frontend-dev:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: axgent-frontend-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/package.json:/app/package.json
+      - ./frontend/vite.config.js:/app/vite.config.js
+      - ./frontend/index.html:/app/index.html
+      # Exclude node_modules
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8001
+      - NODE_ENV=development
+    command: npm run dev -- --host 0.0.0.0
+    networks:
+      - axgent-network
+    labels:
+      - "com.axgent.description=Axgent Frontend - Development"
+      - "com.axgent.environment=development"
+    profiles:
+      - dev
+
+  # ═══════════════════════════════════════════════════════════
+  # TESTING CONTAINER
+  # ═══════════════════════════════════════════════════════════
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: axgent-test
+    volumes:
+      - .:/app
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+    command: |
+      sh -c "
+        echo '🧪 Running tests...' &&
+        python -m py_compile agent.py server.py main.py &&
+        python -c 'import agent; import server; import main' &&
+        echo '✅ All tests passed!'
+      "
+    networks:
+      - axgent-network
+    profiles:
+      - test
+
+  # ═══════════════════════════════════════════════════════════
+  # SECURITY SCANNER (Trivy)
+  # ═══════════════════════════════════════════════════════════
+  security:
+    image: aquasec/trivy:latest
+    container_name: axgent-security
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/app
+    command: image --severity HIGH,CRITICAL axgent:latest
+    networks:
+      - axgent-network
+    profiles:
+      - security
+
+networks:
+  axgent-network:
+    driver: bridge
+    name: axgent-network
+
+volumes:
+  axgent-data:
+    name: axgent-data

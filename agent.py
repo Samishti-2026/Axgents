@@ -63,10 +63,13 @@ def build_agent():
     memory = MemorySaver()
 
     # ReAct agent (LangGraph style — works with any tool-calling LLM)
+    # Note: In langgraph 0.2.16+, system prompt is passed via state_modifier
+    from langchain_core.messages import SystemMessage
+    
     agent = create_react_agent(
         model=llm,
         tools=ALL_TOOLS,
-        prompt=SYSTEM_PROMPT,
+        state_modifier=SystemMessage(content=SYSTEM_PROMPT),
         checkpointer=memory,
     )
 
