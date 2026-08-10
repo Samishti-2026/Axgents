@@ -5,10 +5,10 @@
 pytest==8.3.2
 pytest-cov==5.0.0
 pytest-asyncio==0.23.8
-pytest-mock==3.14.0
+pytest-mock==3.15.1
 
 # Code Quality
-ruff==0.6.3  # Fast Python linter (replaces flake8, isort, etc.)
+ruff==0.16.1  # Fast Python linter (replaces flake8, isort, etc.)
 black==24.8.0  # Code formatter
 mypy==1.11.2  # Static type checker
 
