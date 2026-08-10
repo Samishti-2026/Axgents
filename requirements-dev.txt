@@ -21,4 +21,4 @@ pre-commit==3.8.0
 
 # Development tools
 ipython==8.27.0  # Enhanced Python shell
-python-dotenv==1.0.1  # Already in main requirements, but listed here for clarity
+python-dotenv==1.2.2  # Already in main requirements, but listed here for clarity
