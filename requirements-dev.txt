@@ -20,5 +20,5 @@ safety==3.2.7  # Dependency security checker
 pre-commit==3.8.0
 
 # Development tools
-ipython==8.27.0  # Enhanced Python shell
+ipython==9.13.0  # Enhanced Python shell
 python-dotenv==1.0.1  # Already in main requirements, but listed here for clarity
