@@ -13,7 +13,7 @@ black==24.8.0  # Code formatter
 mypy==1.11.2  # Static type checker
 
 # Security
-pip-audit==2.7.3  # Vulnerability scanner
+pip-audit==2.10.0  # Vulnerability scanner
 safety==3.2.7  # Dependency security checker
 
 # Pre-commit hooks
