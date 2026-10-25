@@ -2,7 +2,7 @@
 # These are not required for production but are needed for development and testing
 
 # Testing
-pytest==8.3.2
+pytest==9.0.3
 pytest-cov==5.0.0
 pytest-asyncio==0.23.8
 pytest-mock==3.14.0
